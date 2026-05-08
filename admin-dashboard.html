@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CoiffeurPro Maroc</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-cut"></i>
+                <span>CoiffeurPro Maroc - Admin</span>
+            </div>
+            <div class="nav-links">
+                <span id="adminNameDisplay" class="user-name"></span>
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="admin-sidebar">
+            <button class="admin-nav-btn active" onclick="showAdminSection('dashboard')">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </button>
+            <button class="admin-nav-btn" onclick="showAdminSection('coiffeurs')">
+                <i class="fas fa-cut"></i> Coiffeurs
+            </button>
+            <button class="admin-nav-btn" onclick="showAdminSection('premium')">
+                <i class="fas fa-crown"></i> Premium
+            </button>
+            <button class="admin-nav-btn" onclick="showAdminSection('clients')">
+                <i class="fas fa-users"></i> Clients
+            </button>
+            <button class="admin-nav-btn" onclick="showAdminSection('rdvs')">
+                <i class="fas fa-calendar"></i> Rendez-vous
+            </button>
+            <button class="admin-nav-btn" onclick="showAdminSection('stats')">
+                <i class="fas fa-chart-bar"></i> Statistiques
+            </button>
+            <button class="admin-nav-btn" onclick="showAdminSection('settings')">
+                <i class="fas fa-cog"></i> Paramètres
+            </button>
+        </div>
+
+        <div class="admin-content">
+            <!-- Section Dashboard -->
+            <div id="dashboardSection" class="admin-section active-section">
+                <h2><i class="fas fa-chart-line"></i> Tableau de bord</h2>
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <i class="fas fa-cut"></i>
+                        <div class="stat-number" id="totalCoiffeurs">0</div>
+                        <div class="stat-label">Coiffeurs</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-number" id="totalClients">0</div>
+                        <div class="stat-label">Clients</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <div class="stat-number" id="totalRdvs">0</div>
+                        <div class="stat-label">Rendez-vous</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-star"></i>
+                        <div class="stat-number" id="avgGlobalRating">0</div>
+                        <div class="stat-label">Note moyenne</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-crown"></i>
+                        <div class="stat-number" id="premiumCoiffeurs">0</div>
+                        <div class="stat-label">Premium</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-eye"></i>
+                        <div class="stat-number" id="totalViews">0</div>
+                        <div class="stat-label">Vues totales</div>
+                    </div>
+                </div>
+
+                <div class="admin-charts">
+                    <div class="chart-container">
+                        <h3>Évolution des inscriptions</h3>
+                        <canvas id="registrationsChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Rendez-vous par mois</h3>
+                        <canvas id="rdvsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="recent-activities">
+                    <h3><i class="fas fa-history"></i> Activités récentes</h3>
+                    <div id="recentActivities"></div>
+                </div>
+            </div>
+
+            <!-- Section Coiffeurs -->
+            <div id="coiffeursSection" class="admin-section">
+                <h2><i class="fas fa-cut"></i> Gestion des coiffeurs</h2>
+                <div class="admin-filters">
+                    <input type="text" id="searchCoiffeur" placeholder="Rechercher un coiffeur..." onkeyup="filterCoiffeurs()">
+                    <select id="filterPremium" onchange="filterCoiffeurs()">
+                        <option value="all">Tous</option>
+                        <option value="premium">Premium</option>
+                        <option value="normal">Normal</option>
+                    </select>
+                </div>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Salon</th>
+                                <th>Ville</th>
+                                <th>Type</th>
+                                <th>Note</th>
+                                <th>RDV</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="coiffeursTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section Premium -->
+            <div id="premiumSection" class="admin-section">
+                <h2><i class="fas fa-crown"></i> Gestion Premium</h2>
+                <div class="premium-plans">
+                    <div class="premium-card">
+                        <i class="fas fa-crown"></i>
+                        <h3>Pack Premium Bronze</h3>
+                        <div class="price">500 MAD/mois</div>
+                        <ul>
+                            <li>✅ Apparaît en première page</li>
+                            <li>✅ Badge "Premium"</li>
+                            <li>✅ Priorité dans les recherches</li>
+                            <li>✅ Statistiques avancées</li>
+                        </ul>
+                        <button class="btn-primary" onclick="contactAdminForPremium()">Contacter l'admin</button>
+                    </div>
+                    <div class="premium-card">
+                        <i class="fas fa-gem"></i>
+                        <h3>Pack Premium Silver</h3>
+                        <div class="price">1000 MAD/mois</div>
+                        <ul>
+                            <li>✅ Tout Bronze +</li>
+                            <li>✅ Mise en avant absolue</li>
+                            <li>✅ Promotion sur les réseaux sociaux</li>
+                            <li>✅ Support prioritaire</li>
+                        </ul>
+                        <button class="btn-primary" onclick="contactAdminForPremium()">Contacter l'admin</button>
+                    </div>
+                    <div class="premium-card">
+                        <i class="fas fa-star-of-life"></i>
+                        <h3>Pack Premium Gold</h3>
+                        <div class="price">2000 MAD/mois</div>
+                        <ul>
+                            <li>✅ Tout Silver +</li>
+                            <li>✅ Position #1 garantie</li>
+                            <li>✅ Publicité sur la page d'accueil</li>
+                            <li>✅ Badge "Top Coiffeur Maroc"</li>
+                        </ul>
+                        <button class="btn-primary" onclick="contactAdminForPremium()">Contacter l'admin</button>
+                    </div>
+                </div>
+
+                <div class="premium-requests">
+                    <h3><i class="fas fa-envelope"></i> Demandes Premium en attente</h3>
+                    <div id="premiumRequestsList"></div>
+                </div>
+
+                <div class="current-premium">
+                    <h3><i class="fas fa-crown"></i> Coiffeurs Premium actuels</h3>
+                    <div id="currentPremiumList"></div>
+                </div>
+            </div>
+
+            <!-- Section Clients -->
+            <div id="clientsSection" class="admin-section">
+                <h2><i class="fas fa-users"></i> Gestion des clients</h2>
+                <div class="admin-filters">
+                    <input type="text" id="searchClient" placeholder="Rechercher un client..." onkeyup="filterClients()">
+                </div>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Genre</th>
+                                <th>RDV</th>
+                                <th>Date inscription</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section Rendez-vous -->
+            <div id="rdvsSection" class="admin-section">
+                <h2><i class="fas fa-calendar"></i> Tous les rendez-vous</h2>
+                <div class="admin-filters">
+                    <input type="date" id="filterDate" onchange="filterRdvs()">
+                    <select id="filterStatus" onchange="filterRdvs()">
+                        <option value="all">Tous</option>
+                        <option value="pending">En attente</option>
+                        <option value="confirmed">Confirmés</option>
+                        <option value="completed">Terminés</option>
+                        <option value="rejected">Refusés</option>
+                    </select>
+                </div>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Coiffeur</th>
+                                <th>Date</th>
+                                <th>Service</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rdvsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section Statistiques -->
+            <div id="statsSection" class="admin-section">
+                <h2><i class="fas fa-chart-bar"></i> Statistiques détaillées</h2>
+                <div class="stats-filters">
+                    <select id="statsPeriod" onchange="loadDetailedStats()">
+                        <option value="week">Cette semaine</option>
+                        <option value="month">Ce mois</option>
+                        <option value="year">Cette année</option>
+                    </select>
+                </div>
+                <div class="detailed-stats-grid">
+                    <div class="stat-box">
+                        <h3>Top 10 coiffeurs</h3>
+                        <div id="topCoiffeursList"></div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Villes les plus actives</h3>
+                        <div id="topCitiesList"></div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Services les plus populaires</h3>
+                        <div id="topServicesList"></div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Heures de pointe</h3>
+                        <div id="peakHoursList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Paramètres -->
+            <div id="settingsSection" class="admin-section">
+                <h2><i class="fas fa-cog"></i> Paramètres</h2>
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label>Email admin pour les demandes premium</label>
+                        <input type="email" id="adminEmail" value="contact@coiffeurpro.ma">
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone admin</label>
+                        <input type="tel" id="adminPhone" value="+212 6 00 00 00 00">
+                    </div>
+                    <div class="form-group">
+                        <label>Commission par réservation (%)</label>
+                        <input type="number" id="commissionRate" value="10">
+                    </div>
+                    <button class="btn-primary" onclick="saveSettings()">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Contact Premium -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-envelope"></i> Demande d'information Premium</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="contactPremiumForm">
+                    <div class="form-group">
+                        <label>Votre salon</label>
+                        <input type="text" id="contactSalonName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pack souhaité</label>
+                        <select id="contactPack" required>
+                            <option value="Bronze">Pack Bronze - 500 MAD/mois</option>
+                            <option value="Silver">Pack Silver - 1000 MAD/mois</option>
+                            <option value="Gold">Pack Gold - 2000 MAD/mois</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" id="contactPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="contactMessage" rows="3" placeholder="Dites-nous en plus sur vos besoins..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block">Envoyer la demande</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

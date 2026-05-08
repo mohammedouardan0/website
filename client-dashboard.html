@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Client - CoiffeurPro Maroc</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-cut"></i>
+                <span data-i18n="app_name">CoiffeurPro Maroc</span>
+            </div>
+            <div class="language-selector">
+                <button class="lang-btn" data-lang="fr">FR</button>
+                <button class="lang-btn" data-lang="ar">AR</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            <div class="nav-links">
+                <span id="userNameDisplay" class="user-name"></span>
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> <span data-i18n="logout">Déconnexion</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="client-container">
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" onclick="showTab('search')"><i class="fas fa-search"></i> <span data-i18n="search_tab">Rechercher</span></button>
+            <button class="tab-btn" onclick="showTab('appointments')"><i class="fas fa-calendar-alt"></i> <span data-i18n="appointments_tab">Mes rendez-vous</span></button>
+        </div>
+
+        <!-- Tab Recherche -->
+        <div id="searchTab" class="tab-content active-tab">
+            <div id="step1" class="step active-step">
+                <div class="step-header">
+                    <h2><i class="fas fa-cut"></i> <span data-i18n="choose_coiffeur_type">Choisissez votre type de coiffeur</span></h2>
+                    <p data-i18n="select_type_desc">Choisissez le type de salon qui vous convient</p>
+                </div>
+                <div class="roulette-container">
+                    <div class="roulette-card" onclick="selectCoiffeurType('homme')">
+                        <div class="roulette-icon">💇‍♂️</div>
+                        <h3><span data-i18n="mens_salon">Salon Homme</span></h3>
+                        <p data-i18n="mens_desc">Coupes hommes, barbier, dégradés</p>
+                        <div class="roulette-btn"><span data-i18n="choose">Choisir</span> →</div>
+                    </div>
+                    <div class="roulette-card" onclick="selectCoiffeurType('femme')">
+                        <div class="roulette-icon">💇‍♀️</div>
+                        <h3><span data-i18n="womens_salon">Salon Femme</span></h3>
+                        <p data-i18n="womens_desc">Coupes femmes, coloration, brushing</p>
+                        <div class="roulette-btn"><span data-i18n="choose">Choisir</span> →</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step2" class="step">
+                <div class="step-header">
+                    <button onclick="backToStep1()" class="btn-back">
+                        <i class="fas fa-arrow-left"></i> <span data-i18n="back">Retour</span>
+                    </button>
+                    <h2 id="step2Title"></h2>
+                </div>
+                
+                <div class="coiffeurs-layout">
+                    <div class="coiffeurs-list" id="coiffeursList"></div>
+                    <div class="map-container">
+                        <div id="map"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step3" class="step">
+                <div class="step-header">
+                    <button onclick="backToStep2()" class="btn-back">
+                        <i class="fas fa-arrow-left"></i> <span data-i18n="back">Retour</span>
+                    </button>
+                    <h2><span data-i18n="book_appointment">Prendre rendez-vous</span></h2>
+                </div>
+                <div id="rdvFormContainer"></div>
+            </div>
+        </div>
+
+        <!-- Tab Rendez-vous -->
+        <div id="appointmentsTab" class="tab-content">
+            <div class="step-header">
+                <h2><i class="fas fa-calendar-alt"></i> <span data-i18n="my_appointments">Mes rendez-vous</span></h2>
+            </div>
+            <div id="myAppointments"></div>
+        </div>
+
+        <!-- Chat Modal -->
+        <div id="chatModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-comments"></i> <span data-i18n="chat_with">Chat avec</span> <span id="chatCoiffeurName"></span></h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input">
+                    <input type="text" id="chatMessageInput" placeholder="Votre message...">
+                    <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

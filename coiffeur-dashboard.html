@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Coiffeur - CoiffeurPro Maroc</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-cut"></i>
+                <span data-i18n="app_name">CoiffeurPro Maroc</span>
+            </div>
+            <div class="language-selector">
+                <button class="lang-btn" data-lang="fr">FR</button>
+                <button class="lang-btn" data-lang="ar">AR</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            <div class="nav-links">
+                <span id="coiffeurNameDisplay" class="user-name"></span>
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> <span data-i18n="logout">Déconnexion</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="coiffeur-container">
+        <div id="salonCreation" class="salon-creation-card">
+            <h2><i class="fas fa-store"></i> <span data-i18n="create_salon_title">Créez votre salon</span></h2>
+            <form id="salonForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-store"></i> <span data-i18n="salon_name">Nom du salon</span></label>
+                        <input type="text" id="salonName" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-tag"></i> <span data-i18n="salon_type">Type de salon</span></label>
+                        <select id="salonType" required>
+                            <option value="masculin" data-i18n="mens_salon">Salon homme</option>
+                            <option value="feminin" data-i18n="womens_salon">Salon femme</option>
+                        </select>
+                        <small class="form-hint" data-i18n="no_mixed">⚠️ Pas de salons mixtes</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt"></i> <span data-i18n="address">Adresse</span></label>
+                        <input type="text" id="salonAddress" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-city"></i> <span data-i18n="city">Ville</span></label>
+                        <select id="salonCity" required>
+                            <option value="">Sélectionnez une ville</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> <span data-i18n="working_hours">Horaires d'ouverture</span></label>
+                    <div class="hours-grid">
+                        <div class="hour-row">
+                            <span data-i18n="monday">Lundi</span>
+                            <input type="time" id="monStart" value="09:00"> à
+                            <input type="time" id="monEnd" value="20:00">
+                            <label><input type="checkbox" id="monClosed"> <span data-i18n="closed">Fermé</span></label>
+                        </div>
+                        <div class="hour-row">
+                            <span data-i18n="tuesday">Mardi</span>
+                            <input type="time" id="tueStart" value="09:00"> à
+                            <input type="time" id="tueEnd" value="20:00">
+                            <label><input type="checkbox" id="tueClosed"> <span data-i18n="closed">Fermé</span></label>
+                        </div>
+                        <div class="hour-row">
+                            <span data-i18n="wednesday">Mercredi</span>
+                            <input type="time" id="wedStart" value="09:00"> à
+                            <input type="time" id="wedEnd" value="20:00">
+                            <label><input type="checkbox" id="wedClosed"> <span data-i18n="closed">Fermé</span></label>
+                        </div>
+                        <div class="hour-row">
+                            <span data-i18n="thursday">Jeudi</span>
+                            <input type="time" id="thuStart" value="09:00"> à
+                            <input type="time" id="thuEnd" value="20:00">
+                            <label><input type="checkbox" id="thuClosed"> <span data-i18n="closed">Fermé</span></label>
+                        </div>
+                        <div class="hour-row">
+                            <span data-i18n="friday">Vendredi</span>
+                            <input type="time" id="friStart" value="09:00"> à
+                            <input type="time" id="friEnd" value="20:00">
+                            <label><input type="checkbox" id="friClosed"> <span data-i18n="closed">Fermé</span></label>
+                        </div>
+                        <div class="hour-row">
+                            <span data-i18n="saturday">Samedi</span>
+                            <input type="time" id="satStart" value="10:00"> à
+                            <input type="time" id="satEnd" value="18:00">
+                            <label><input type="checkbox" id="satClosed"> <span data-i18n="closed">Fermé</span></label>
+                        </div>
+                        <div class="hour-row">
+                            <span data-i18n="sunday">Dimanche</span>
+                            <input type="time" id="sunStart" value="10:00"> à
+                            <input type="time" id="sunEnd" value="14:00">
+                            <label><input type="checkbox" id="sunClosed"> <span data-i18n="closed">Fermé</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary btn-block">
+                    <i class="fas fa-save"></i> <span data-i18n="create_salon_btn">Créer mon salon</span>
+                </button>
+            </form>
+        </div>
+
+        <div id="coiffeurDashboard" style="display:none;">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <div class="stat-value" id="avgRating">0</div>
+                    <div class="stat-label" data-i18n="avg_rating">Note moyenne</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-value" id="totalRatings">0</div>
+                    <div class="stat-label" data-i18n="total_reviews">Avis reçus</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <div class="stat-value" id="pendingRdvs">0</div>
+                    <div class="stat-label" data-i18n="pending_appointments">RDV en attente</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-value" id="confirmedRdvs">0</div>
+                    <div class="stat-label" data-i18n="confirmed_appointments">RDV confirmés</div>
+                </div>
+            </div>
+
+            <div class="dashboard-sections">
+                <div class="section">
+                    <h3><i class="fas fa-calendar-alt"></i> <span data-i18n="appointment_requests">Demandes de rendez-vous</span></h3>
+                    <div id="pendingRdvsList" class="rdvs-list"></div>
+                </div>
+
+                <div class="section">
+                    <h3><i class="fas fa-check-double"></i> <span data-i18n="confirmed_appointments_list">Rendez-vous confirmés</span></h3>
+                    <div id="confirmedRdvsList" class="rdvs-list"></div>
+                </div>
+
+                <div class="section">
+                    <h3><i class="fas fa-star"></i> <span data-i18n="client_reviews">Avis clients</span></h3>
+                    <div id="ratingsList" class="ratings-list"></div>
+                </div>
+
+                <div class="section">
+                    <h3><i class="fas fa-chart-line"></i> <span data-i18n="ranking">Classement</span></h3>
+                    <div id="rankingInfo" class="ranking-info"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="chatModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-comments"></i> <span data-i18n="chat_with_client">Chat avec</span> <span id="chatClientName"></span></h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input">
+                    <input type="text" id="chatMessageInput" placeholder="Votre message...">
+                    <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

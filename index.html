@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CoiffeurPro Maroc - احجز مع أفضل كوافير في المغرب</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-cut"></i>
+                <span data-i18n="app_name">CoiffeurPro Maroc</span>
+            </div>
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="fr">FR</button>
+                <button class="lang-btn" data-lang="ar">AR</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="active" data-i18n="home">Accueil</a>
+                <a href="login.html" data-i18n="login">Connexion</a>
+                <a href="register.html" data-i18n="register">Inscription</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1><span data-i18n="hero_title">Prenez rendez-vous chez</span> <span class="highlight" data-i18n="hero_title_highlight">le meilleur coiffeur</span> <span data-i18n="hero_title_end">près de chez vous</span></h1>
+            <p data-i18n="hero_subtitle">Plus de 1000 coiffeurs partenaires au Maroc • Réservation gratuite • Service premium</p>
+            <div class="hero-buttons">
+                <a href="register.html?type=client" class="btn-primary btn-large">
+                    <i class="fas fa-calendar-check"></i> <span data-i18n="book_now">Je réserve maintenant</span>
+                </a>
+                <a href="register.html?type=coiffeur" class="btn-secondary btn-large">
+                    <i class="fas fa-store"></i> <span data-i18n="create_salon">Je crée mon salon</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label" data-i18n="stat_coiffeurs">Coiffeurs partenaires</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label" data-i18n="stat_clients">Clients satisfaits</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">4.9</div>
+                <div class="stat-label" data-i18n="stat_rating">Note moyenne ⭐</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="cities-section">
+        <h2 data-i18n="cities_title">Nos villes partenaires au Maroc</h2>
+        <div class="cities-grid" id="citiesGrid"></div>
+    </section>
+
+    <section class="features-section">
+        <h2 data-i18n="how_it_works">Comment ça fonctionne ?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-user-plus"></i></div>
+                <h3 data-i18n="step1_title">1. Créez votre compte</h3>
+                <p data-i18n="step1_desc">Inscrivez-vous gratuitement en 2 minutes</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-search"></i></div>
+                <h3 data-i18n="step2_title">2. Trouvez un coiffeur</h3>
+                <p data-i18n="step2_desc">Choisissez par type, localisation ou note</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-calendar-alt"></i></div>
+                <h3 data-i18n="step3_title">3. Réservez en ligne</h3>
+                <p data-i18n="step3_desc">Sélectionnez votre créneau horaire</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                <h3 data-i18n="step4_title">4. Chat & Confirmation</h3>
+                <p data-i18n="step4_desc">Discutez avec votre coiffeur</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2024 CoiffeurPro Maroc - <span data-i18n="all_rights">Tous droits réservés</span></p>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
